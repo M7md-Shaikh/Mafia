@@ -1,2 +1,222 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151018"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>ليلة المافيا</title><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#451b2a,#151018 55%);color:#fff5e9;font-family:system-ui,sans-serif;min-height:100dvh}main{max-width:540px;margin:auto;padding: max(24px,env(safe-area-inset-top)) 20px max(30px,env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center;color:#d9ad72;font-size:13px;letter-spacing:1px}h1{font-size:42px;margin:24px 0 4px}h2{font-size:26px}p{line-height:1.8;color:#cbbcc4}section{background:#ffffff09;border:1px solid #ffffff19;border-radius:24px;padding:20px;margin:18px 0}button,input,select{font:inherit;border-radius:14px;padding:14px;border:1px solid #ffffff22}button{background:#a92c48;color:white;font-weight:700;cursor:pointer;width:100%;margin:6px 0;min-height:48px}button.secondary{background:#ffffff0b;color:#e9c48e}button:disabled{opacity:.4}input,select{background:#211922;color:white;width:100%;min-width:0}label{display:block;margin:12px 0 6px;color:#e9c48e}.row{display:flex;gap:8px;align-items:center}.row button{width:auto;flex-shrink:0}.player{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;padding:5px 0}.player button{width:auto;background:transparent;color:#f5a0a9;padding:8px 14px}.center{text-align:center}.symbol{font-size:76px;margin:24px 0}.badge{color:#e9c48e;font-size:13px}.error{color:#ff9ba8}.muted{font-size:13px}.role{font-size:38px;color:#f4c582}.timer{font-size:52px;font-variant-numeric:tabular-nums}.mafia{color:#ff8295}.doctor{color:#8be0b4}.citizen{color:#e9c48e}.dead{opacity:.5;text-decoration:line-through}footer{text-align:center;color:#897983;font-size:12px;margin-top:28px} .mafia-art{display:block;width:min(100%,260px);height:auto;margin:16px auto;border-radius:20px;border:1px solid #a92c48;box-shadow:0 0 28px #a92c4855}.symbol:has(.mafia-art){margin:12px 0}.deal-art{width:min(100%,220px);aspect-ratio:3/4;margin:16px auto;overflow:hidden;border-radius:18px;background:#211922;border:1px solid #ffffff22}.deal-art img{width:100%;height:100%;object-fit:contain;display:block}.card-back{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:76px;color:#e9c48e;background:radial-gradient(ellipse,#451b2a,#151018);border:2px solid #b68b58;border-radius:17px}.card-back small{font-size:16px}.deal-title{line-height:1.3;min-height:50px}.deal-description{height:4.8em;display:flex;align-items:center;justify-content:center;margin:12px 0} </style></head><body><main><header><span>♠ ليلة المافيا</span><span>لعبة جماعية محلية</span></header><div id="app"></div><footer>المدينة لا تنام • العبوا بذكاء</footer></main><script src="game.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#151018" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <title>ليلة المافيا</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at top, #451b2a, #151018 55%);
+        color: #fff5e9;
+        font-family: system-ui, sans-serif;
+        min-height: 100dvh;
+      }
+      main {
+        max-width: 540px;
+        margin: auto;
+        padding: max(24px, env(safe-area-inset-top)) 20px
+          max(30px, env(safe-area-inset-bottom));
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #d9ad72;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+      h1 {
+        font-size: 42px;
+        margin: 24px 0 4px;
+      }
+      h2 {
+        font-size: 26px;
+      }
+      p {
+        line-height: 1.8;
+        color: #cbbcc4;
+      }
+      section {
+        background: #ffffff09;
+        border: 1px solid #ffffff19;
+        border-radius: 24px;
+        padding: 20px;
+        margin: 18px 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        border-radius: 14px;
+        padding: 14px;
+        border: 1px solid #ffffff22;
+      }
+      button {
+        background: #a92c48;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin: 6px 0;
+        min-height: 48px;
+      }
+      button.secondary {
+        background: #ffffff0b;
+        color: #e9c48e;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      input,
+      select {
+        background: #211922;
+        color: white;
+        width: 100%;
+        min-width: 0;
+      }
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        color: #e9c48e;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .row button {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .player {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ffffff12;
+        padding: 5px 0;
+      }
+      .player button {
+        width: auto;
+        background: transparent;
+        color: #f5a0a9;
+        padding: 8px 14px;
+      }
+      .center {
+        text-align: center;
+      }
+      .symbol {
+        font-size: 76px;
+        margin: 24px 0;
+      }
+      .badge {
+        color: #e9c48e;
+        font-size: 13px;
+      }
+      .error {
+        color: #ff9ba8;
+      }
+      .muted {
+        font-size: 13px;
+      }
+      .role {
+        font-size: 38px;
+        color: #f4c582;
+      }
+      .timer {
+        font-size: 52px;
+        font-variant-numeric: tabular-nums;
+      }
+      .mafia {
+        color: #ff8295;
+      }
+      .doctor {
+        color: #8be0b4;
+      }
+      .citizen {
+        color: #e9c48e;
+      }
+      .dead {
+        opacity: 0.5;
+        text-decoration: line-through;
+      }
+      footer {
+        text-align: center;
+        color: #897983;
+        font-size: 12px;
+        margin-top: 28px;
+      }
+      .mafia-art {
+        display: block;
+        width: min(100%, 260px);
+        height: auto;
+        margin: 16px auto;
+        border-radius: 20px;
+        border: 1px solid #a92c48;
+        box-shadow: 0 0 28px #a92c4855;
+      }
+      .symbol:has(.mafia-art) {
+        margin: 12px 0;
+      }
+      .deal-art {
+        width: min(100%, 220px);
+        aspect-ratio: 3/4;
+        margin: 16px auto;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #211922;
+        border: 1px solid #ffffff22;
+      }
+      .deal-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .card-back {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 76px;
+        color: #e9c48e;
+        background: radial-gradient(ellipse, #451b2a, #151018);
+        border: 2px solid #b68b58;
+        border-radius: 17px;
+      }
+      .card-back small {
+        font-size: 16px;
+      }
+      .deal-title {
+        line-height: 1.3;
+        min-height: 50px;
+      }
+      .deal-description {
+        height: 4.8em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><span>♠ ليلة المافيا</span><span>لعبة جماعية محلية</span></header>
+      <div id="app"></div>
+      <footer>المدينة لا تنام • العبوا بذكاء</footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
